@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const taskSchema = new mongoose.Schema(
   {
@@ -53,4 +53,4 @@ taskSchema.set('toObject', { virtuals: true });
 taskSchema.index({ user: 1, completed: 1 });
 taskSchema.index({ user: 1, createdAt: -1 });
 
-module.exports = mongoose.model('Task', taskSchema);
+export default mongoose.model('Task', taskSchema);

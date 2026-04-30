@@ -1,7 +1,7 @@
-const { validationResult } = require('express-validator');
+import { validationResult } from 'express-validator';
 
 // Validation result handler
-const validate = (req, res, next) => {
+export const validate = (req, res, next) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).json({
@@ -14,7 +14,7 @@ const validate = (req, res, next) => {
 };
 
 // Global error handler
-const errorHandler = (err, req, res, next) => {
+export const errorHandler = (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
   let message = err.message || 'Internal Server Error';
 
@@ -47,10 +47,8 @@ const errorHandler = (err, req, res, next) => {
 };
 
 // 404 not found handler
-const notFound = (req, res, next) => {
+export const notFound = (req, res, next) => {
   const error = new Error(`Route not found: ${req.originalUrl}`);
   error.statusCode = 404;
   next(error);
 };
-
-module.exports = { validate, errorHandler, notFound };

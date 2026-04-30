@@ -1,8 +1,8 @@
-const express = require('express');
-const cors = require('cors');
-const dotenv = require('dotenv');
-const connectDB = require('./config/db');
-const { errorHandler, notFound } = require('./middleware/error');
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import { connectDB } from './config/db.js';
+import { errorHandler, notFound } from './middleware/error.js';
 
 dotenv.config();
 
@@ -12,7 +12,6 @@ connectDB();
 const app = express();
 
 // Middleware
-import cors from 'cors';
 
 app.use(cors({
   origin: [
@@ -25,8 +24,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/tasks', require('./routes/tasks'));
+import authRoutes from './routes/auth.js';
+import tasksRoutes from './routes/tasks.js';
+
+app.use('/api/auth', authRoutes);
+app.use('/api/tasks', tasksRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

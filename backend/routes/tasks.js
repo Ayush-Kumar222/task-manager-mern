@@ -1,6 +1,6 @@
-const express = require('express');
-const { body } = require('express-validator');
-const {
+import express from 'express';
+import { body } from 'express-validator';
+import {
   getTasks,
   getTask,
   createTask,
@@ -9,9 +9,9 @@ const {
   deleteTask,
   deleteCompletedTasks,
   getStats,
-} = require('../controllers/taskController');
-const { protect } = require('../middleware/auth');
-const { validate } = require('../middleware/error');
+} from '../controllers/taskController.js';
+import { protect } from '../middleware/auth.js';
+import { validate } from '../middleware/error.js';
 
 const router = express.Router();
 
@@ -50,4 +50,4 @@ router
 
 router.patch('/:id/toggle', toggleTask);
 
-module.exports = router;
+export default router;

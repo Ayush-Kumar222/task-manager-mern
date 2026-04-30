@@ -1,9 +1,9 @@
-const Task = require('../models/Task');
+import Task from '../models/Task.js';
 
 // @desc    Get all tasks (with filter, search, sort)
 // @route   GET /api/tasks
 // @access  Private
-const getTasks = async (req, res, next) => {
+export const getTasks = async (req, res, next) => {
   try {
     const { status, search, sort, priority } = req.query;
 
@@ -51,7 +51,7 @@ const getTasks = async (req, res, next) => {
 // @desc    Get single task
 // @route   GET /api/tasks/:id
 // @access  Private
-const getTask = async (req, res, next) => {
+export const getTask = async (req, res, next) => {
   try {
     const task = await Task.findById(req.params.id);
 
@@ -73,7 +73,7 @@ const getTask = async (req, res, next) => {
 // @desc    Create task
 // @route   POST /api/tasks
 // @access  Private
-const createTask = async (req, res, next) => {
+export const createTask = async (req, res, next) => {
   try {
     const { title, description, priority, dueDate } = req.body;
 
@@ -98,7 +98,7 @@ const createTask = async (req, res, next) => {
 // @desc    Update task
 // @route   PUT /api/tasks/:id
 // @access  Private
-const updateTask = async (req, res, next) => {
+export const updateTask = async (req, res, next) => {
   try {
     let task = await Task.findById(req.params.id);
 
@@ -135,7 +135,7 @@ const updateTask = async (req, res, next) => {
 // @desc    Toggle task completion
 // @route   PATCH /api/tasks/:id/toggle
 // @access  Private
-const toggleTask = async (req, res, next) => {
+export const toggleTask = async (req, res, next) => {
   try {
     let task = await Task.findById(req.params.id);
 
@@ -164,7 +164,7 @@ const toggleTask = async (req, res, next) => {
 // @desc    Delete single task
 // @route   DELETE /api/tasks/:id
 // @access  Private
-const deleteTask = async (req, res, next) => {
+export const deleteTask = async (req, res, next) => {
   try {
     const task = await Task.findById(req.params.id);
 
@@ -187,7 +187,7 @@ const deleteTask = async (req, res, next) => {
 // @desc    Delete all completed tasks
 // @route   DELETE /api/tasks/completed
 // @access  Private
-const deleteCompletedTasks = async (req, res, next) => {
+export const deleteCompletedTasks = async (req, res, next) => {
   try {
     const result = await Task.deleteMany({
       user: req.user._id,
@@ -207,7 +207,7 @@ const deleteCompletedTasks = async (req, res, next) => {
 // @desc    Get task statistics
 // @route   GET /api/tasks/stats
 // @access  Private
-const getStats = async (req, res, next) => {
+export const getStats = async (req, res, next) => {
   try {
     const userId = req.user._id;
     const now = new Date();
@@ -246,15 +246,4 @@ const getStats = async (req, res, next) => {
   } catch (error) {
     next(error);
   }
-};
-
-module.exports = {
-  getTasks,
-  getTask,
-  createTask,
-  updateTask,
-  toggleTask,
-  deleteTask,
-  deleteCompletedTasks,
-  getStats,
 };
