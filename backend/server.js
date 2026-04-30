@@ -12,9 +12,14 @@ connectDB();
 const app = express();
 
 // Middleware
+import cors from 'cors';
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
-  credentials: true,
+  origin: [
+    'http://localhost:5173',
+    'https://task-manager-mern-teal.vercel.app'
+  ],
+  credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
